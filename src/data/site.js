@@ -19,6 +19,8 @@ export const site = {
   phoneHref: 'tel:09932486310',
   facebook: 'https://www.facebook.com/salixez',
   github: 'https://github.com/salixes',
+  github2: 'https://github.com/Asificare4u',
+  linkedin: 'https://www.linkedin.com/in/saliz-pag-oy',
   address: 'Derbysea Home, Damilag, Manolo Fortich, Bukidnon',
   portraitCutout,
   portrait,
