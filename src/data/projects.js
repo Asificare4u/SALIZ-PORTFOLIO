@@ -1,9 +1,22 @@
+import agritabangLogo from '../assets/agritabang-logo.webp'
+
+// The big "currently working on" card at the top of the Projects section.
+export const featuredProject = {
+  name: 'AgriTabang',
+  tagline: 'Farmers Profiling and Assistance Management System',
+  description:
+    'Our capstone system for Barangay Lindaban, Manolo Fortich, Bukidnon. It profiles farmers and manages the assistance they receive.',
+  tags: ['Fertilizer Assistance', 'Cash Assistance', 'Seeds Assistance', 'Equipment Assistance'],
+  logo: agritabangLogo,
+  liveUrl: 'https://agritabang-tan.vercel.app/login',
+  repoUrl: 'https://github.com/Asificare4u/AGRITABANG',
+}
+
 // Project tiles. `icon` must match a key in components/ProjectIcon.jsx.
 export const projectGroups = [
   {
     label: 'Systems',
     projects: [
-      { name: 'AgriTabang', href: 'https://github.com/salixes/agritabang', note: 'Capstone project', icon: 'leaf' },
       { name: 'Artabang_F', href: 'https://github.com/salixes/Artabang_F', note: 'JavaScript', icon: 'layout' },
       { name: 'IT20.', href: 'https://github.com/salixes/IT20.', note: 'Java', icon: 'java' },
       { name: 'IT20C', href: 'https://github.com/salixes/IT20C', note: 'Java', icon: 'java' },

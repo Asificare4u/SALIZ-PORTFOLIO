@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Tabs from './Tabs.jsx'
 import ProjectIcon from './ProjectIcon.jsx'
+import FeaturedProject from './FeaturedProject.jsx'
 import { projectGroups } from '../data/projects.js'
 
 export default function Projects() {
@@ -11,6 +12,8 @@ export default function Projects() {
     <section id="projects">
       <p className="lbl">Featured projects</p>
       <h2>Projects</h2>
+      <FeaturedProject />
+      <h3 className="sub-h">More projects</h3>
       <Tabs
         label="Project categories"
         tabs={projectGroups.map((g) => g.label)}
