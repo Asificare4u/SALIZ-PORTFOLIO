@@ -64,7 +64,7 @@ export default function Contact() {
           </p>
         </div>
 
-        <form onSubmit={onSubmit}>
+        <form className="form-card" onSubmit={onSubmit}>
           <label>
             Your name
             <input
