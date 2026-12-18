@@ -1,6 +1,9 @@
 import portraitCutout from '../assets/portrait-cutout.webp'
 import portrait from '../assets/portrait.jpg'
 
+// YouTube video id for the intro music (the part after youtu.be/ in the link).
+export const musicVideoId = import.meta.env.VITE_MUSIC_VIDEO_ID || 'nNJkh92SwUk'
+
 export const email = import.meta.env.VITE_CONTACT_EMAIL || 'salixespersonaluse@gmail.com'
 
 export const site = {
