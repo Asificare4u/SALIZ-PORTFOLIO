@@ -20,7 +20,7 @@ export default function Footer() {
         <div>
           <b>Follow me</b>
           <span className="soc">
-            <a href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <a href={site.github2} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
               <GitHubIcon />
             </a>
             <a href={`mailto:${site.email}`} aria-label="Email">
