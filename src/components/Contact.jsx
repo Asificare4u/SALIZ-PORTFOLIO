@@ -31,27 +31,46 @@ export default function Contact() {
     e.preventDefault()
     if (form.website) return // bots fill the hidden field, people don't
 
-    // No Supabase keys set: open the visitor's email app instead.
-    if (!supabase) {
-      window.location.href = mailto
-      return
-    }
-
-    setStatus({ state: 'sending', text: 'Sending…' })
-    const { error } = await supabase.from('contact_messages').insert({
+    const payload = {
       name: form.name.trim(),
       email: form.email.trim(),
       message: form.message.trim(),
-    })
+    }
+    setStatus({ state: 'sending', text: 'Sending…' })
 
-    if (error) {
+    // 1) Email it to my Gmail through the serverless function (api/contact.js).
+    let emailed = false
+    let apiMissing = false
+    try {
+      const r = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      emailed = r.ok
+      apiMissing = r.status === 404 // happens in plain `npm run dev`, where /api does not exist
+    } catch {
+      /* network problem, handled below */
+    }
+
+    // 2) Also keep a copy in Supabase, if it is set up (optional).
+    let stored = false
+    if (supabase) {
+      const { error } = await supabase.from('contact_messages').insert(payload)
+      stored = !error
+    }
+
+    if (emailed || stored) {
+      setForm(empty)
+      setStatus({ state: 'ok', text: 'Thanks! Your message was sent. I’ll get back to you soon.' })
+    } else if (apiMissing && !supabase) {
+      window.location.href = mailto // local dev without any backend: open the email app
+      setStatus({ state: 'idle', text: '' })
+    } else {
       setStatus({
         state: 'error',
         text: 'Sorry, that did not go through. You can email me directly instead.',
       })
-    } else {
-      setForm(empty)
-      setStatus({ state: 'ok', text: 'Thanks! Your message was sent. I’ll get back to you soon.' })
     }
   }
 

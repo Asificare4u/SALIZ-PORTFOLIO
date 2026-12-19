@@ -1,7 +1,10 @@
+import logoMark from '../assets/logo-mark.webp'
+
 export default function Logo() {
   return (
     <span className="logo">
-      <i>S</i>SALIZ <b>II</b>
+      <img src={logoMark} alt="" width="36" height="36" />
+      SALIZ <b>II</b>
     </span>
   )
 }
