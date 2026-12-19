@@ -37,7 +37,7 @@ nav a:hover{color:var(--accent)}
 body{background:radial-gradient(ellipse at 80% 0,var(--glow),transparent 50%),var(--bg);background-attachment:fixed}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:22px;padding-block:18px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
 .logo{margin-right:auto;font-weight:800;font-size:1.05rem;letter-spacing:.04em;color:var(--ink);display:flex;align-items:center;gap:8px;text-transform:none}
-.logo i{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--accent);color:var(--on);font-style:normal;font-size:1rem}
+.logo img{display:block;width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--accent) 45%,transparent))}
 .logo b{color:var(--accent)}
 nav a.l{color:var(--soft)}
 nav a.l:hover{color:var(--accent)}
@@ -227,8 +227,9 @@ button.btn{font-family:inherit}
 /* ---- intro screen + music ---- */
 .intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;text-align:center;background:radial-gradient(ellipse at 80% 0,var(--glow),transparent 55%),var(--bg);animation:fadein .5s ease-out both}
 @keyframes fadein{from{opacity:0}}
-.intro-card{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:560px}
-.intro-card .logo{margin:0 0 28px}
+.intro-card{animation:introIn .6s ease-out both;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:560px}
+.intro-card .logo{margin:0 0 28px;font-size:1.2rem}
+.intro-card .logo img{width:64px;height:64px}
 .intro-card h1{font-size:clamp(2.2rem,8vw,4rem);margin:6px 0 10px}
 .intro-card .lead{margin-inline:auto}
 .intro-card .cta{justify-content:center}
@@ -328,3 +329,27 @@ a.cvalue:hover{color:var(--accent)}
 .cvalue.plain{font-weight:500}
 .copy-btn{flex:none;padding:7px 18px;border:1px solid var(--accent);border-radius:30px;background:none;color:var(--accent);font:600 .8rem Montserrat,sans-serif;cursor:pointer;transition:background .2s,color .2s}
 .copy-btn:hover{background:var(--accent);color:var(--on)}
+
+/* ---- logo splash (first 2 seconds) ---- */
+@keyframes introIn{from{opacity:0;transform:translateY(14px)}}
+@keyframes splashLogo{0%{opacity:0;transform:scale(.8)}12%{opacity:1;transform:scale(1)}90%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.06)}}
+@keyframes splashText{0%,8%{opacity:0;transform:translateY(8px)}22%{opacity:1;transform:none}90%{opacity:1}100%{opacity:0}}
+@keyframes splashBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes splashGlow{50%{filter:drop-shadow(0 0 46px color-mix(in srgb,var(--accent) 80%,transparent))}}
+.splash{display:flex;flex-direction:column;align-items:center;gap:22px}
+.splash img{width:clamp(150px,34vw,230px);height:auto;filter:drop-shadow(0 0 26px color-mix(in srgb,var(--accent) 55%,transparent));animation:splashLogo var(--ms) ease-in-out both,splashGlow 1.4s ease-in-out infinite}
+.splash p{margin:0;font:800 1.05rem Montserrat,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--ink);animation:splashText var(--ms) ease-out both}
+.splash p b{color:var(--accent)}
+.splash .bar{width:120px;height:3px;border-radius:3px;background:var(--accent);transform-origin:left;animation:splashBar var(--ms) linear both;opacity:.85}
+@media(prefers-reduced-motion:reduce){.splash img,.splash p{animation:none}.splash .bar{animation:none;transform:none}}
+
+/* little equalizer that moves while the voice is talking */
+.eq{display:flex;align-items:center;gap:5px;height:26px;opacity:0;transition:opacity .2s}
+.eq.on{opacity:1}
+.eq i{display:block;width:4px;height:100%;border-radius:3px;background:var(--accent);transform:scaleY(.2);transform-origin:center}
+.eq.on i{animation:eq .55s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.12s!important}
+.eq i:nth-child(3){animation-delay:.24s!important}
+.eq i:nth-child(4){animation-delay:.07s!important}
+.eq i:nth-child(5){animation-delay:.18s!important}
+@keyframes eq{50%{transform:scaleY(1)}}
